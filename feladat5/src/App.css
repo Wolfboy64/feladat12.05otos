@@ -1,0 +1,116 @@
+/* Alap stílusok — egyszerű, reszponzív grid */
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --danger:#ef4444;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+
+body, #root { height: 100%; margin: 0; background: var(--bg); color: #111827; }
+
+.app-root{
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 16px 48px;
+}
+
+h1{
+  margin: 0 0 20px;
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
+}
+
+.cards-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+/* Kártya */
+.card{
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(15,23,42,0.09);
+}
+
+.avatar{
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+  margin-top: -20px; /* kis vizuális kiemelés */
+}
+
+/* Body */
+.card-body{
+  text-align: center;
+  padding: 12px 6px 6px;
+  flex: 1 1 auto;
+}
+
+.name{
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.votes{
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Gombok */
+.card-actions{
+  display:flex;
+  gap:8px;
+  width:100%;
+  margin-top: 12px;
+}
+
+.btn{
+  flex:1 1 0;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #f3f4f6;
+  transition: transform .08s ease, box-shadow .08s ease;
+  user-select: none;
+}
+
+.btn:active { transform: translateY(1px) scale(.995); }
+
+.btn-like{
+  background: linear-gradient(180deg, rgba(37,99,235,0.12), rgba(37,99,235,0.06));
+  color: var(--accent);
+  border: 1px solid rgba(37,99,235,0.12);
+}
+
+.btn-dislike{
+  background: linear-gradient(180deg, rgba(239,68,68,0.06), rgba(239,68,68,0.03));
+  color: var(--danger);
+  border: 1px solid rgba(239,68,68,0.08);
+}
+
+/* responsív kisebb képernyőn */
+@media (max-width: 480px){
+  .avatar{ width: 96px; height:96px; }
+  .cards-grid{ gap:12px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}
